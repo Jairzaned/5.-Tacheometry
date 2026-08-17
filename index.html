@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Tacheometry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .concept-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-5xl mx-auto px-4 py-12">
+    
+    <header class="text-center mb-16">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">Tacheometry</h1>
+        <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">A branch of surveying used to rapidly determine horizontal and vertical distances using optical methods.</p>
+    </header>
+
+    <main class="space-y-16">
+
+        <!-- Section: Stadia Method for Horizontal Sights -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden concept-card">
+            <div class="p-8 md:p-10">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">1. Stadia Method for Horizontal Sights</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    
+                    <div>
+                        <p class="text-slate-700 leading-relaxed mb-6">
+                            When the line of sight is horizontal, distance is determined by observing the length of a staff intercepted between two horizontal stadia hairs in the telescope.
+                        </p>
+                        
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                            <h3 class="font-semibold text-slate-900 mb-3 text-lg">Key Formulas:</h3>
+                            <ul class="space-y-3 text-slate-700">
+                                <li class="flex items-center">
+                                    <span class="font-mono bg-white px-2 py-1 rounded shadow-sm mr-3 font-bold">D = Ks + C</span>
+                                    <span>Horizontal Distance</span>
+                                </li>
+                                <li>Where:</li>
+                                <li><strong class="text-slate-900">K</strong> = Stadia Interval Factor (usually 100)</li>
+                                <li><strong class="text-slate-900">s</strong> = Stadia Intercept (Upper Hair reading - Lower Hair reading)</li>
+                                <li><strong class="text-slate-900">C</strong> = Stadia Constant (usually 0 for internal focusing telescopes)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- SVG Illustration: Horizontal Sight -->
+                    <div class="flex justify-center bg-slate-100 rounded-xl p-4">
+                        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" class="w-full">
+                            <defs>
+                                <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+                                </marker>
+                            </defs>
+                            
+                            <!-- Ground -->
+                            <line x1="20" y1="160" x2="380" y2="160" stroke="#cbd5e1" stroke-width="4" />
+                            
+                            <!-- Instrument Station (Tripod & Scope) -->
+                            <path d="M 60 160 L 70 120 L 50 120 Z" fill="#94a3b8" />
+                            <rect x="40" y="100" width="40" height="20" fill="#475569" rx="2" />
+                            
+                            <!-- Staff -->
+                            <rect x="320" y="40" width="10" height="120" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+                            <!-- Staff Markings -->
+                            <line x1="320" y1="60" x2="330" y2="60" stroke="#000" stroke-width="1" />
+                            <line x1="320" y1="100" x2="330" y2="100" stroke="#000" stroke-width="1" />
+                            <line x1="320" y1="140" x2="330" y2="140" stroke="#000" stroke-width="1" />
+
+                            <!-- Lines of Sight -->
+                            <!-- Center Line -->
+                            <line x1="80" y1="110" x2="320" y2="110" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,5" />
+                            <!-- Top Stadia Line -->
+                            <line x1="80" y1="110" x2="320" y2="60" stroke="#ef4444" stroke-width="1.5" />
+                            <!-- Bottom Stadia Line -->
+                            <line x1="80" y1="110" x2="320" y2="140" stroke="#ef4444" stroke-width="1.5" />
+
+                            <!-- Labels -->
+                            <text x="60" y="180" font-size="12" fill="#475569" text-anchor="middle">Instrument</text>
+                            <text x="325" y="30" font-size="12" fill="#475569" text-anchor="middle">Staff</text>
+                            
+                            <!-- Distance D -->
+                            <line x1="60" y1="190" x2="325" y2="190" stroke="#64748b" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+                            <text x="192" y="185" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">D</text>
+
+                            <!-- Intercept s -->
+                            <line x1="340" y1="60" x2="340" y2="140" stroke="#64748b" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+                            <text x="350" y="105" font-size="14" font-weight="bold" fill="#334155">s</text>
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Stadia Method for Inclined Sights -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden concept-card">
+            <div class="p-8 md:p-10">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">2. Stadia Method for Inclined Sights</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    
+                    <!-- SVG Illustration: Inclined Sight -->
+                    <div class="flex justify-center bg-slate-100 rounded-xl p-4 order-last md:order-first">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="w-full">
+                            <defs>
+                                <marker id="arrow2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+                                </marker>
+                            </defs>
+                            
+                            <!-- Ground Profile -->
+                            <path d="M 20 250 Q 150 240 200 150 T 380 100" fill="none" stroke="#cbd5e1" stroke-width="4" />
+                            
+                            <!-- Instrument Station (A) -->
+                            <path d="M 60 250 L 70 200 L 50 200 Z" fill="#94a3b8" />
+                            <rect x="40" y="180" width="40" height="20" fill="#475569" rx="2" />
+                            <text x="60" y="270" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">A</text>
+                            
+                            <!-- Staff Station (B) -->
+                            <rect x="300" y="60" width="10" height="120" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+                            <text x="305" y="195" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">B</text>
+
+                            <!-- Lines of Sight -->
+                            <!-- Center Line (Inclined) -->
+                            <line x1="80" y1="190" x2="300" y2="120" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,5" />
+                            <!-- Top Stadia Line -->
+                            <line x1="80" y1="190" x2="300" y2="70" stroke="#ef4444" stroke-width="1.5" />
+                            <!-- Bottom Stadia Line -->
+                            <line x1="80" y1="190" x2="300" y2="170" stroke="#ef4444" stroke-width="1.5" />
+
+                            <!-- Horizontal Reference Line from Instrument -->
+                            <line x1="80" y1="190" x2="350" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" />
+
+                            <!-- Vertical Reference Line at Staff -->
+                            <line x1="305" y1="190" x2="305" y2="120" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" />
+
+                            <!-- Angle of Elevation (\theta) -->
+                            <path d="M 120 190 A 40 40 0 0 0 115 178" fill="none" stroke="#10b981" stroke-width="2" />
+                            <text x="130" y="185" font-size="14" font-style="italic" fill="#10b981">θ</text>
+
+                            <!-- Dimensions -->
+                            <!-- V (Vertical Distance) -->
+                            <line x1="315" y1="120" x2="315" y2="190" stroke="#64748b" stroke-width="1" marker-start="url(#arrow2)" marker-end="url(#arrow2)" />
+                            <text x="325" y="160" font-size="14" font-weight="bold" fill="#334155">V</text>
+                            
+                            <!-- H or D (Horizontal Distance) -->
+                            <line x1="60" y1="280" x2="305" y2="280" stroke="#64748b" stroke-width="1" marker-start="url(#arrow2)" marker-end="url(#arrow2)" />
+                            <text x="180" y="275" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">H (or D)</text>
+
+                            <!-- Intercept s -->
+                            <line x1="285" y1="70" x2="285" y2="170" stroke="#64748b" stroke-width="1" marker-start="url(#arrow2)" marker-end="url(#arrow2)" />
+                            <text x="270" y="125" font-size="14" font-weight="bold" fill="#334155">s</text>
+                            
+                            <!-- h (height of instrument) -->
+                             <line x1="30" y1="190" x2="30" y2="250" stroke="#64748b" stroke-width="1" marker-start="url(#arrow2)" marker-end="url(#arrow2)" />
+                            <text x="15" y="225" font-size="12" font-weight="bold" fill="#334155">h</text>
+                            
+                             <!-- RR (Rod Reading at center hair) -->
+                             <line x1="330" y1="120" x2="330" y2="180" stroke="#64748b" stroke-width="1" marker-start="url(#arrow2)" marker-end="url(#arrow2)" />
+                            <text x="340" y="155" font-size="12" font-weight="bold" fill="#334155">RR</text>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-700 leading-relaxed mb-6">
+                            When surveying uneven terrain, the line of sight is often inclined. The staff is still held vertically. The formulas adjust for the angle of elevation or depression (θ).
+                        </p>
+                        
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 mb-6">
+                            <h3 class="font-semibold text-slate-900 mb-3 text-lg">Key Formulas:</h3>
+                            <ul class="space-y-4 text-slate-700">
+                                <li>
+                                    <div class="flex items-center mb-1">
+                                        <span class="font-mono bg-white px-2 py-1 rounded shadow-sm mr-3 font-bold text-blue-600">H = Ks cos²θ + C cosθ</span>
+                                    </div>
+                                    <span class="text-sm ml-2">Horizontal Distance (often denoted as D)</span>
+                                </li>
+                                <li>
+                                    <div class="flex items-center mb-1">
+                                        <span class="font-mono bg-white px-2 py-1 rounded shadow-sm mr-3 font-bold text-emerald-600">V = ½ Ks sin(2θ) + C sinθ</span>
+                                    </div>
+                                    <span class="text-sm ml-2">Vertical Distance</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                             <h3 class="font-semibold text-indigo-900 mb-2">Calculating Elevation</h3>
+                             <p class="text-indigo-800 text-sm mb-2">To find the elevation of the point where the staff is held (Point B) relative to the instrument station (Point A):</p>
+                             <div class="font-mono bg-white px-3 py-2 rounded shadow-sm inline-block font-bold text-indigo-700">
+                                Elev B = Elev A + h ± V - RR
+                             </div>
+                             <ul class="text-xs text-indigo-700 mt-2 space-y-1 ml-4 list-disc">
+                                <li><strong>h:</strong> Height of instrument</li>
+                                <li><strong>V:</strong> Vertical distance (+ for elevation, - for depression)</li>
+                                <li><strong>RR:</strong> Rod reading (center hair)</li>
+                             </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Subtense Bar Method -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden concept-card">
+            <div class="p-8 md:p-10">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">3. Subtense Bar Method</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    
+                    <div>
+                        <p class="text-slate-700 leading-relaxed mb-6">
+                            This method provides a convenient and relatively accurate way to find the horizontal distance between two points. A bar of fixed length (usually 2 meters) is set up horizontally at one point, and the angle it subtends is measured by a theodolite at the other point. 
+                        </p>
+                        <p class="text-slate-700 leading-relaxed mb-6">
+                           A key advantage is that the horizontal distance is calculated directly, independent of the elevation angle of the line of sight.
+                        </p>
+                        
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                            <h3 class="font-semibold text-slate-900 mb-3 text-lg">Formula:</h3>
+                            <div class="flex items-center mb-4">
+                                <span class="font-mono bg-white px-3 py-2 rounded shadow-sm mr-3 font-bold text-xl text-purple-600">D = L / (2 * tan(θ/2))</span>
+                            </div>
+                            <ul class="space-y-2 text-slate-700 text-sm">
+                                <li><strong class="text-slate-900">D</strong> = Horizontal Distance</li>
+                                <li><strong class="text-slate-900">L</strong> = Length of the subtense bar (typically 2m)</li>
+                                <li><strong class="text-slate-900">θ</strong> = Subtended horizontal angle</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- SVG Illustration: Subtense Bar -->
+                    <div class="flex justify-center bg-slate-100 rounded-xl p-4">
+                        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="w-full">
+                            <defs>
+                                <marker id="arrow3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+                                </marker>
+                            </defs>
+                            
+                            <!-- Theodolite Station -->
+                            <circle cx="50" cy="125" r="5" fill="#475569" />
+                            <text x="35" y="130" font-size="12" font-weight="bold" fill="#475569">Inst.</text>
+
+                            <!-- Subtense Bar (Top View) -->
+                            <rect x="330" y="50" width="10" height="150" fill="#fbbf24" stroke="#d97706" stroke-width="2" rx="2" />
+                            <circle cx="335" cy="55" r="3" fill="#ef4444" /> <!-- Target left -->
+                            <circle cx="335" cy="195" r="3" fill="#ef4444" /> <!-- Target right -->
+                            
+                            <text x="350" y="130" font-size="12" fill="#475569" text-anchor="middle" transform="rotate(90, 350, 130)">Subtense Bar</text>
+
+                            <!-- Lines of Sight -->
+                            <!-- To Left Target -->
+                            <line x1="50" y1="125" x2="335" y2="55" stroke="#3b82f6" stroke-width="1.5" />
+                            <!-- To Right Target -->
+                            <line x1="50" y1="125" x2="335" y2="195" stroke="#3b82f6" stroke-width="1.5" />
+                            <!-- Center line -->
+                            <line x1="50" y1="125" x2="335" y2="125" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4" />
+
+                            <!-- Angle θ -->
+                            <path d="M 100 105 Q 110 125 100 145" fill="none" stroke="#10b981" stroke-width="2" />
+                            <text x="115" y="130" font-size="14" font-weight="bold" fill="#10b981">θ</text>
+                            
+                            <!-- Half Angle θ/2 -->
+                            <text x="140" y="115" font-size="10" fill="#64748b">θ/2</text>
+                            <text x="140" y="145" font-size="10" fill="#64748b">θ/2</text>
+
+                            <!-- Distance D -->
+                            <line x1="50" y1="220" x2="335" y2="220" stroke="#64748b" stroke-width="1" marker-start="url(#arrow3)" marker-end="url(#arrow3)" />
+                            <text x="192" y="215" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">Horizontal Distance (D)</text>
+
+                            <!-- Bar Length L -->
+                            <line x1="360" y1="55" x2="360" y2="195" stroke="#64748b" stroke-width="1" marker-start="url(#arrow3)" marker-end="url(#arrow3)" />
+                            <text x="375" y="130" font-size="14" font-weight="bold" fill="#334155">L</text>
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="mt-16 text-center text-slate-500 text-sm">
+        <p>Interactive summary based on surveying principles.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
